@@ -1,6 +1,25 @@
 #!/usr/bin/env python3
 
 class Plant:
+    class Statistic:
+        def __init__(self) -> None:
+            self._grow: int = 0
+            self._age: int = 0
+            self._show: int = 0
+
+        def grow_call(self):
+            self._grow += 1
+
+        def age_call(self):
+            self._age += 1
+
+        def show_call(self):
+            self._show += 1
+
+        def show(self):
+            print(f"Stats: {self._grow} grow, {self._age} age, {self._show} show")
+
+
     def __init__(self, name: str, height: float, age_days: int) -> None:
         self._name: str = name
         if not self._validate_height(height):
@@ -12,6 +31,7 @@ class Plant:
         else:
             self._age_days = age_days
         self._growth: float = 2.1
+        self._stats: Plant.Statistic = Plant.Statistic()
 
     def show(self) -> None:
         print(f"{self._name}: {self._height:.1f}cm, {self._age_days} days old")
@@ -40,6 +60,11 @@ class Plant:
     def get_height(self) -> float:
         return self._height
 
+    def create_anonymous(self) -> None:
+        self._name = "Unkown Plant"
+        self._age_days = 0
+        self._height = 0.0
+
     def _validate_age(self, age: int) -> bool:
         if age < 0:
             print(f"""{self._name}: Error, age can't be negative
@@ -54,6 +79,11 @@ Height update rejected""")
             return False
         return True
 
+    @staticmethod
+    def older_than_a_year(age: int) -> bool:
+        if age > 365:
+            return True
+            return False
 
 class Flower(Plant):
     def __init__(
@@ -102,11 +132,6 @@ class Tree(Plant):
         super().show()
         print(f" Trunk diameter: {self.trunk_diameter:.1f}cm")
 
-    @staticmethod
-    def older_than_a_year(age: int) -> bool:
-        if age > 365:
-            return True
-        return False
 
 
 class Vegetable(Plant):
@@ -136,3 +161,18 @@ class Vegetable(Plant):
         self.nutritional_value += 0.5
 
        self.nutritional_value += 0.5
+
+class Seed(Flower):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age_days: int,
+        color: str,
+        has_bloomed: bool,
+        super().__init__(name, height, age_days, color, has_bloomed)
+        self.nr_of_seeds: int = 0
+
+    def show(self) -> None:
+        super().show()
+        print(f" Seeds: {self.nr_of_seeds}")
